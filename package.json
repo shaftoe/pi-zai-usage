@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@alexanderfortin/pi-usage-lib": "^0.3.7",
-    "temporal-polyfill": "^1.0.8"
+    "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
     "@alexanderfortin/semantic-release-keep-a-changelog": "^0.6.4",
