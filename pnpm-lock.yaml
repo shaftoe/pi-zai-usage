@@ -187,13 +187,13 @@ importers:
     dependencies:
       '@alexanderfortin/pi-usage-lib':
         specifier: ^0.3.7
-        version: 0.3.7(@earendil-works/pi-coding-agent@1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1))(@earendil-works/pi-tui@1.7.0)
+        version: 0.3.7(@earendil-works/pi-coding-agent@1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)
       '@earendil-works/pi-coding-agent':
         specifier: ^1.7.0
         version: 1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1)
       '@earendil-works/pi-tui':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.8.0
+        version: 1.8.0
       temporal-polyfill:
         specifier: ^1.0.9
         version: 1.0.9
@@ -489,6 +489,10 @@ packages:
 
   '@earendil-works/pi-tui@1.7.0':
     resolution: {integrity: sha512-C6vkUYGTeDdl/cMIbFOabSEPMRy9HuaUV76PS2BhvSmWifO5y8Rz8/LgFWqGIIFS7RMqu0gdeEpdXfH8jIp05g==}
+    engines: {node: '>=22.19.0'}
+
+  '@earendil-works/pi-tui@1.8.0':
+    resolution: {integrity: sha512-e3h1m8G9t3D7YlbqjqrukVurH6aAuzzSepNbyP6b8xsyvxEUNe4IKLbxXKMd5g6nHhwbvgZmp8LeKdFZVan6gw==}
     engines: {node: '>=22.19.0'}
 
   '@google/genai@3.6.1':
@@ -2655,10 +2659,10 @@ snapshots:
 
   '@actions/io@3.0.2': {}
 
-  '@alexanderfortin/pi-usage-lib@0.3.7(@earendil-works/pi-coding-agent@1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1))(@earendil-works/pi-tui@1.7.0)':
+  '@alexanderfortin/pi-usage-lib@0.3.7(@earendil-works/pi-coding-agent@1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)':
     dependencies:
       '@earendil-works/pi-coding-agent': 1.7.0(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1(supports-color@7.2.0))(supports-color@7.2.0)(ws@8.23.1)
-      '@earendil-works/pi-tui': 1.7.0
+      '@earendil-works/pi-tui': 1.8.0
       temporal-polyfill: 1.0.9
 
   '@alexanderfortin/semantic-release-keep-a-changelog@0.6.4(semantic-release@26.0.1(supports-color@7.2.0))':
@@ -3022,6 +3026,12 @@ snapshots:
   '@earendil-works/pi-telemetry@1.7.0': {}
 
   '@earendil-works/pi-tui@1.7.0':
+    dependencies:
+      get-east-asian-width: 1.6.0
+      marked: 18.0.11
+      marked-cjk-friendly: 0.1.2(marked@18.0.11)
+
+  '@earendil-works/pi-tui@1.8.0':
     dependencies:
       get-east-asian-width: 1.6.0
       marked: 18.0.11
