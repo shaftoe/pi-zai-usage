@@ -27,7 +27,7 @@
     "release:dry-run": "semantic-release --dry-run"
   },
   "dependencies": {
-    "@alexanderfortin/pi-usage-lib": "^0.3.7",
+    "@alexanderfortin/pi-usage-lib": "^0.3.9",
     "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
