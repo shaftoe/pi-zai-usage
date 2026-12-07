@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-07
+
+### Changed
+
+- **deps**: bump all deps, Pi to v1.4.0
+- **deps**: bump all deps, Pi to v1.8.0
+- **deps**: bump all, Pi to v1.5.2
+- **deps-ci**: bump cycjimmy/semantic-release-action from 6 to 8 (#86)
+- **deps**: bump deps, Pi to v1.7.0
+- **deps**: bump usage lib dep
+- **deps**: update dependencies
+- **deps-ci**: update dependency @alexanderfortin/semantic-release-keep-a-changelog to ^0.6.1 (#83)
+- **deps-ci**: update dependency @alexanderfortin/semantic-release-keep-a-changelog to ^0.6.4 (#92)
+- **deps-ci**: update dependency semantic-release to v26 (#93)
+- **deps-dev**: update pnpm to v12.23.0 (#88)
+
+### Fixed
+
+- **deps**: update dependency @alexanderfortin/pi-usage-lib to ^0.3.10 (#81)
+
 ## [0.6.0] - 2026-10-19
 
 ### Added
@@ -203,7 +223,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Enabled full OIDC publishing (no NPM_TOKEN required)
 
-[unreleased]: https://github.com/shaftoe/pi-zai-usage/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/shaftoe/pi-zai-usage/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/shaftoe/pi-zai-usage/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/shaftoe/pi-zai-usage/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/shaftoe/pi-zai-usage/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/shaftoe/pi-zai-usage/compare/v0.3.2...v0.4.0
