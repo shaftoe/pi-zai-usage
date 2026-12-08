@@ -306,6 +306,56 @@ describe("getZaiUsage", () => {
     expect(result.level).toBe("max")
   })
 
+  it("should accept CREDIT_LIMIT as the token-window type (live API since 2026-12)", async () => {
+    const mockResponse: ZaiUsageResponse = {
+      data: {
+        level: "pro",
+        limits: [
+          {
+            type: "CREDIT_LIMIT",
+            unit: 3,
+            number: 5,
+            percentage: 54,
+            nextResetTime: 1796652050090,
+          },
+          {
+            type: "CREDIT_LIMIT",
+            unit: 6,
+            number: 1,
+            percentage: 62,
+            nextResetTime: 1796807568983,
+          },
+        ],
+      },
+    }
+
+    mockFetch.mockImplementationOnce(() => Promise.resolve(mockOkResponse(mockResponse)))
+
+    const result = await getZaiUsage(mockModelRegistry)
+
+    expect(result.fiveHour?.percentage).toBe(54)
+    expect(result.weekly?.percentage).toBe(62)
+    expect(result.level).toBe("pro")
+  })
+
+  it("should not match CREDIT_LIMIT against the TIME_LIMIT (monthly tools) window", async () => {
+    const mockResponse: ZaiUsageResponse = {
+      data: {
+        level: "pro",
+        limits: [
+          { type: "CREDIT_LIMIT", unit: 5, percentage: 10, nextResetTime: 1787756942995 },
+          { type: "TIME_LIMIT", unit: 3, percentage: 99, nextResetTime: 1787756942995 },
+        ],
+      },
+    }
+
+    mockFetch.mockImplementationOnce(() => Promise.resolve(mockOkResponse(mockResponse)))
+
+    await expect(getZaiUsage(mockModelRegistry)).rejects.toThrow(
+      "TOKENS_LIMIT not found in API response",
+    )
+  })
+
   it("should handle 0% usage on both windows", async () => {
     mockFetch.mockImplementationOnce(() =>
       Promise.resolve(mockOkResponse(fullResponse({ fiveHourPct: 0, weeklyPct: 0 }))),

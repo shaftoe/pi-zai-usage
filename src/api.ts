@@ -28,6 +28,10 @@ import type { ModelRegistry } from "@earendil-works/pi-coding-agent"
  *   TOKENS_LIMIT    | 6    | Weekly token quota (the newer weekly cap)  | fixed 7-day cycle
  *   TIME_LIMIT      | 5    | Monthly web-search / web-reader / zread    | monthly
  *
+ * Since 2026-12 the coding endpoint (api.z.ai) reports the token windows with
+ * `type: "CREDIT_LIMIT"` instead of `"TOKENS_LIMIT"` (observed on plan level
+ * "pro"); units 3 and 6 keep their meaning. Both spellings are accepted.
+ *
  * Source of the unit mapping: the Z.ai subscription dashboard frontend and
  * the official GLM Coding Plan docs (5-hour + weekly usage limits).
  */
@@ -94,13 +98,26 @@ export interface ZaiUsageData {
   monthlyTools?: ZaiQuotaWindow
 }
 
+/**
+ * Token windows arrive as `type: "TOKENS_LIMIT"`, but since 2026-12 the coding
+ * endpoint reports them as `"CREDIT_LIMIT"`; accept both spellings.
+ */
+const IS_TOKEN_WINDOW_TYPE: Record<string, boolean> = {
+  CREDIT_LIMIT: true,
+  TOKENS_LIMIT: true,
+}
+
 /** Pick the first limit entry matching a type+unit pair. */
 function findLimit(
   limits: ZaiLimit[] | undefined,
   type: string,
   unit: number,
 ): ZaiLimit | undefined {
-  return limits?.find((limit) => limit.type === type && limit.unit === unit)
+  const matchesType =
+    type === "TOKENS_LIMIT"
+      ? (limit: ZaiLimit) => IS_TOKEN_WINDOW_TYPE[limit.type] === true
+      : (limit: ZaiLimit) => limit.type === type
+  return limits?.find((limit) => matchesType(limit) && limit.unit === unit)
 }
 
 /** Convert a raw limit entry into a normalized window with formatted times. */
