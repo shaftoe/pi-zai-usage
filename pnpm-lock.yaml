@@ -199,8 +199,8 @@ importers:
         version: 1.0.9
     devDependencies:
       '@alexanderfortin/semantic-release-keep-a-changelog':
-        specifier: ^0.6.5
-        version: 0.6.5(semantic-release@26.0.1(supports-color@7.2.0))
+        specifier: ^0.6.6
+        version: 0.6.6(semantic-release@26.0.1(supports-color@7.2.0))
       '@biomejs/biome':
         specifier: ^2.6.10
         version: 2.6.10
@@ -256,9 +256,9 @@ packages:
       '@earendil-works/pi-coding-agent': ^1.8.0
       '@earendil-works/pi-tui': ^1.8.0
 
-  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.5':
-    resolution: {integrity: sha512-d+b/wFiiwlfFbXVaLK7PUAv1ORv+Q/A0i9L2JjW3L2ZXATqtyIjomVf16T0rE0XQvMnRz7eyAycIeArBugqvBw==}
-    engines: {pnpm: '>=12.23.0'}
+  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.6':
+    resolution: {integrity: sha512-2AhGUOrPuT8arhlNzqsjAbenW+yUr/c3kzMj5fkhD9wFRGB0SahxsCnLwrV1ZW2gIrOkQtBpLKWTFGjk849xow==}
+    engines: {pnpm: '>=12.26.0'}
     peerDependencies:
       semantic-release: '>=26.0.1'
 
@@ -1213,6 +1213,11 @@ packages:
 
   conventional-commits-parser@7.1.4:
     resolution: {integrity: sha512-TW3PZHi6hwF4cyu7KKc4kNqD1cgg8AkkK5ge9+zsEfpjaSXOeeIQyNWBr7kx5hR2wFuKVmr0be37RzcpmACQIA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  conventional-commits-parser@7.1.5:
+    resolution: {integrity: sha512-k+KGBaz5+kLad1LGWR2QbmOnFAX66AmKYfsmm4fXUjpVSFI6c6WgL9Vr8P71OXZyXpWPXS0yxKvrSPGNDCFchw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2678,12 +2683,12 @@ snapshots:
       '@earendil-works/pi-tui': 1.8.0
       temporal-polyfill: 1.0.9
 
-  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.5(semantic-release@26.0.1(supports-color@7.2.0))':
+  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.6(semantic-release@26.0.1(supports-color@7.2.0))':
     dependencies:
       '@semantic-release/error': 4.0.0
       conventional-changelog-writer: 9.3.0
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.4
+      conventional-commits-parser: 7.1.5
       get-stream: 9.0.1
       into-stream: 9.1.0
       semantic-release: 26.0.1(supports-color@7.2.0)
@@ -3752,6 +3757,11 @@ snapshots:
       meow: 13.2.0
 
   conventional-commits-parser@7.1.4:
+    dependencies:
+      '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
+
+  conventional-commits-parser@7.1.5:
     dependencies:
       '@simple-libs/stream-utils': 2.0.0
       argue-cli: 3.2.1
