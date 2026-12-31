@@ -199,8 +199,8 @@ importers:
         version: 1.0.9
     devDependencies:
       '@alexanderfortin/semantic-release-keep-a-changelog':
-        specifier: ^0.6.5
-        version: 0.6.5(semantic-release@26.0.1(supports-color@7.2.0))
+        specifier: ^0.6.7
+        version: 0.6.7(semantic-release@26.0.1(supports-color@7.2.0))
       '@biomejs/biome':
         specifier: ^2.6.10
         version: 2.6.10
@@ -256,9 +256,9 @@ packages:
       '@earendil-works/pi-coding-agent': ^1.8.0
       '@earendil-works/pi-tui': ^1.8.0
 
-  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.5':
-    resolution: {integrity: sha512-d+b/wFiiwlfFbXVaLK7PUAv1ORv+Q/A0i9L2JjW3L2ZXATqtyIjomVf16T0rE0XQvMnRz7eyAycIeArBugqvBw==}
-    engines: {pnpm: '>=12.23.0'}
+  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.7':
+    resolution: {integrity: sha512-TEeY6agXI25W1Pnr7NoT0yeKdvsi8OqgpHt/SRaMELPHjmQaOqhvHIEobTccmROGtSGVy8Nie+3M9A/ZKQJIXA==}
+    engines: {pnpm: '>=12.30.1'}
     peerDependencies:
       semantic-release: '>=26.0.1'
 
@@ -783,6 +783,10 @@ packages:
     resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
     engines: {node: '>=22'}
 
+  '@simple-libs/stream-utils@2.0.1':
+    resolution: {integrity: sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g==}
+    engines: {node: '>=22'}
+
   '@sindresorhus/is@4.6.0':
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
     engines: {node: '>=10'}
@@ -1213,6 +1217,11 @@ packages:
 
   conventional-commits-parser@7.1.4:
     resolution: {integrity: sha512-TW3PZHi6hwF4cyu7KKc4kNqD1cgg8AkkK5ge9+zsEfpjaSXOeeIQyNWBr7kx5hR2wFuKVmr0be37RzcpmACQIA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  conventional-commits-parser@7.1.6:
+    resolution: {integrity: sha512-24xPCpLfsfrvxODfeEQAWy075a3+3hmi2ROWTk8yTS9vM61gI2xhjDJzWAf/gfMG1dp+s9YipCbKAewD+QjBVA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2678,12 +2687,12 @@ snapshots:
       '@earendil-works/pi-tui': 1.8.0
       temporal-polyfill: 1.0.9
 
-  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.5(semantic-release@26.0.1(supports-color@7.2.0))':
+  '@alexanderfortin/semantic-release-keep-a-changelog@0.6.7(semantic-release@26.0.1(supports-color@7.2.0))':
     dependencies:
       '@semantic-release/error': 4.0.0
       conventional-changelog-writer: 9.3.0
       conventional-commits-filter: 6.0.1
-      conventional-commits-parser: 7.1.4
+      conventional-commits-parser: 7.1.6
       get-stream: 9.0.1
       into-stream: 9.1.0
       semantic-release: 26.0.1(supports-color@7.2.0)
@@ -3388,6 +3397,8 @@ snapshots:
 
   '@simple-libs/stream-utils@2.0.0': {}
 
+  '@simple-libs/stream-utils@2.0.1': {}
+
   '@sindresorhus/is@4.6.0': {}
 
   '@sindresorhus/merge-streams@4.0.0': {}
@@ -3754,6 +3765,11 @@ snapshots:
   conventional-commits-parser@7.1.4:
     dependencies:
       '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
+
+  conventional-commits-parser@7.1.6:
+    dependencies:
+      '@simple-libs/stream-utils': 2.0.1
       argue-cli: 3.2.1
 
   convert-hrtime@5.0.0: {}
